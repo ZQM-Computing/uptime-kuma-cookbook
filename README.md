@@ -15,7 +15,7 @@ A **Uptime Kuma cookbook** — uptime monitoring with status pages and notificat
 
 ## Repository role and status
 
-**Status:** Active, public — seeding. Pattern passes land in follow-up work from fleet-verified setups; the tables below list what is planned, not what is already written.
+**Status:** Active, public — first pattern pass landed. The offline pattern below is runnable; live-tool passes remain planned.
 
 **What this repository is:** Uptime Kuma patterns — see the table below.
 
@@ -29,34 +29,41 @@ Engineers who monitor services and publish status pages.
 
 ## Prerequisites
 
+None of the items below are required for the offline pattern; they apply to live-tool passes.
+
 - Uptime Kuma via Docker
 - Services to monitor
 - A notification channel for the alert pass
 
-## Patterns (planned)
+## Patterns
 
 **The examples in the table below do not exist yet.**
 
-| # | Example | What it will demonstrate |
-|---|---------|--------------------------|
-| 01 | `01-first-monitor` | HTTP, TCP, and keyword monitors |
-| 02 | `02-status-page` | Publishing a public status page |
-| 03 | `03-notifications` | Notification channels and alert routing |
-| 04 | `04-api-notes` | Driving monitors through the API |
+| # | Example | What it demonstrates | Status |
+|---|---------|----------------------|--------|
+| 01 | `examples/pattern.py` | Flatten an Uptime Kuma monitor heartbeat into an up/down record. | Runnable offline with bundled fixture |
+| 02+ | planned live-tool passes | Documented in the original roadmap notes | Not written |
 
 ## Repository layout
 
 ```text
 uptime-kuma-cookbook/
-├── examples/          # pattern passes, landing in follow-up work
+├── examples/          # runnable offline pattern
+├── tests/             # stdlib unittest checks
 ├── README.md
 └── LICENSE
 ```
 
-## Roadmap
+## Verification
 
-- First pattern pass: the first two table rows
-- Second pass: the remaining rows, from fleet-verified setups
+Run from the repository root:
+
+```bash
+python examples/pattern.py
+python -m unittest discover -s tests
+```
+
+The pattern contains original MIT code only; the upstream tool keeps its own license and is not bundled here.
 
 ## Contributing
 

@@ -31,6 +31,8 @@ Engineers who monitor services and publish status pages.
 
 See [docs/installation.md](docs/installation.md) for software setup, platform prerequisites, and verification boundaries.
 
+For monitor design, status pages, and alert quality, see [docs/monitoring-design.md](docs/monitoring-design.md).
+
 ## Prerequisites
 
 None of the items below are required for the offline pattern; they apply to live-tool passes.
